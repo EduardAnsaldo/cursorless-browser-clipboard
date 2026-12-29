@@ -1,9 +1,11 @@
 # Cursorless in browser VS Code, over the clipboard
 
-A fork of `pokey.command-server` (MIT) plus a Talon script. Talon puts each
-request on the clipboard and presses the usual command server shortcut. The
-extension reads it, runs it, and puts the reply on the clipboard. Your own
-clipboard is restored afterwards. It opens no network connection of its own.
+A Talon script and setup steps for
+[a fork of command-server](https://github.com/EduardAnsaldo/command-server/tree/clipboard)
+that works in browser-based VS Code. Talon puts each request on the clipboard and
+presses the usual command server shortcut. The extension reads it, runs it, and
+puts the reply on the clipboard. Your own clipboard is restored afterwards. It
+opens no network connection of its own.
 
 ## Where it works
 
@@ -64,7 +66,8 @@ Rango's "Include URL in title" setting, on by default, puts it there.
 ## Tested
 
 In real use, on 29 December 2026: Talon and Chrome on macOS, with VS Code in a
-Domino workspace.
+Domino workspace. That was with the first build of the extension, which handles
+the browser the same way as the current one.
 
 In an automated check, with code-server 4.151.0 (VS Code 1.151.0), Cursorless
 built from its main branch on 29 December 2026, and Chromium on Linux:
@@ -79,6 +82,7 @@ That check used a stand-in for Talon's API, not Talon itself.
 
 ## Not tested
 
+- the current build in desktop VS Code, where it should use files like the original
 - Talon on Windows or Linux
 - Safari, Firefox and other browsers, including whether Talon detects the
   host name in them
@@ -96,9 +100,9 @@ That check used a stand-in for Talon's API, not Talon itself.
 ## Layout
 
 - `command-server-clipboard.vsix`: the built extension
-- `extension/`: its source, based on
-  [command-server](https://github.com/cursorless-dev/command-server) 0.14.1
 - `talon/`: the Talon script
 
-To rebuild, run `npm ci`, `npm run build` and `npx @vscode/vsce package` in
-`extension/`.
+The extension's source is on the `clipboard` branch of
+[EduardAnsaldo/command-server](https://github.com/EduardAnsaldo/command-server/tree/clipboard).
+To rebuild it, check out that branch and run `npm ci`, then
+`npx @vscode/vsce package`.
