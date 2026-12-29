@@ -20,17 +20,27 @@ environment's Dockerfile instead.
 
 **On your laptop**
 
-1. Copy `vscode_browser_clipboard.py` into your Talon user folder, next to
-   `community` and `cursorless-talon`.
-2. Replace `domino.example.com` with your Domino host name in both places.
+1. Copy `talon/vscode_browser_clipboard.py` into your Talon user folder:
+   `~/.talon/user` on macOS and Linux, `%AppData%\Talon\user` on Windows. Keep
+   only one copy there.
+2. In that copy, set `DOMINO_HOST` to your Domino host name, without `https://`
+   or a path.
 3. Leave desktop VS Code as it is. The script applies only to that host.
+
+The script turns Rango off on the Domino host, because the two share spoken
+commands such as "post" and "pre". If you don't use Rango, delete the
+`ctx.tags` line.
+
+On Windows and Linux, Talon reads the page address from the window title.
+Rango's "Include URL in title" setting, on by default, puts it there.
 
 ## Tested
 
 With code-server 4.151.0 (VS Code 1.151.0), Cursorless built from its main
 branch on 29 December 2026, and Chromium on Linux:
 
-- finding lines by hat, then reading, deleting and copying them in an R file
+- finding text by hat, then reading, bringing, deleting and copying it in an R
+  file
 - your own clipboard text restored after each command
 - both shortcuts, Ctrl+Shift+F17 and Ctrl+Shift+Alt+P
 - VS Code inside another page's frame, when that page allows clipboard access

@@ -1,15 +1,20 @@
 """Run Cursorless in browser-based VS Code by passing requests through the clipboard.
 
 Needs the clipboard fork of the command server installed in the browser VS Code.
-Put this file anywhere in your Talon user folder, next to `community` and
-`cursorless-talon`, and edit the two match lines marked EDIT below.
+Put this file anywhere in your Talon user folder (`~/.talon/user` on macOS) and
+set DOMINO_HOST below.
 """
 
 import json
 import time
 from uuid import uuid4
 
-from talon import Context, Module, actions, clip, settings
+from talon import Context, Module, actions, clip
+
+# EDIT: the host name of your Domino site, without https:// or a path.
+DOMINO_HOST = "domino.example.com"
+
+TIMEOUT_SECONDS = 3.0
 
 REQUEST_PREFIX = "talon-command-server-request:"
 RESPONSE_PREFIX = "talon-command-server-response:"
@@ -18,17 +23,21 @@ mod = Module()
 ctx = Context()
 
 # Treat the Domino tab as VS Code, which also turns on Cursorless.
-mod.apps.vscode = r"""
+mod.apps.vscode = f"""
 tag: browser
-browser.host: domino.example.com
-"""  # EDIT: your Domino host name
+browser.host: {DOMINO_HOST}
+"""
 
 # Same match again, so the clipboard is used only there and never in desktop VS Code.
-ctx.matches = r"""
+ctx.matches = f"""
 app: vscode
 tag: browser
-browser.host: domino.example.com
-"""  # EDIT: your Domino host name
+browser.host: {DOMINO_HOST}
+"""
+
+# Rango shares spoken commands with Cursorless, such as "post" and "pre".
+# Delete this line if you don't have Rango installed.
+ctx.tags = ["user.rango_disabled"]
 
 
 @ctx.action_class("user")
@@ -78,7 +87,7 @@ class UserActions:
 
 
 def wait_for_response(uuid):
-    deadline = time.perf_counter() + settings.get("user.rpc_command_timeout_seconds")
+    deadline = time.perf_counter() + TIMEOUT_SECONDS
     while time.perf_counter() < deadline:
         text = clip.text() or ""
         if text.startswith(RESPONSE_PREFIX):
