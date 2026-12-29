@@ -23,6 +23,8 @@ RESPONSE_PREFIX = "talon-command-server-response:"
 mod = Module()
 ctx = Context()
 
+mod.tag("vscode_web", desc="Active in browser-based VS Code")
+
 # Treat that tab as VS Code, which also turns on Cursorless.
 mod.apps.vscode = f"""
 tag: browser
@@ -36,9 +38,11 @@ tag: browser
 browser.host: {VSCODE_WEB_HOST}
 """
 
-# Rango shares spoken commands with Cursorless, such as "post" and "pre".
-# Delete this line if you don't have Rango installed.
-ctx.tags = ["user.rango_disabled"]
+# Rango shares spoken commands with Cursorless, such as "post" and "pre", so its
+# own commands are turned off here. The rango_*.talon files next to this script
+# bring them back with the shared ones renamed.
+# Delete "user.rango_disabled" if you don't have Rango installed.
+ctx.tags = ["user.vscode_web", "user.rango_disabled"]
 
 
 @ctx.action_class("user")

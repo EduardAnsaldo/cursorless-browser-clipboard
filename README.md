@@ -56,9 +56,22 @@ VSCODE_WEB_HOST = r"/^(vscode\.example\.com|code\.example\.org)$/"
 If you set `DOMINO_HOST` in an earlier version, it's the same setting under a new
 name.
 
-The script turns Rango off on that host, because the two share spoken
-commands such as "post" and "pre". If you don't use Rango, delete the
-`ctx.tags` line.
+**If you use Rango**
+
+Rango and Cursorless share spoken commands such as "post" and "copy", so the
+script turns Rango's own commands off on that host. To get them back, also copy
+these two files into your Talon user folder:
+
+- `talon/rango_in_vscode_web.talon`
+- `talon/rango_direct_clicking_in_vscode_web.talon`
+
+The shared commands then start with "rango" on that host: "rango copy", "rango
+post", "rango pre", "rango change", "rango hover", "rango paste to", "rango
+follow", "rango crown", "rango center" and "rango bottom". Everything else is
+said as usual, and other sites are unaffected. These are copies, so later changes
+to Rango's commands won't show up in them.
+
+If you don't use Rango, delete `"user.rango_disabled"` from the `ctx.tags` line.
 
 On Windows and Linux, Talon reads the page address from the window title.
 Rango's "Include URL in title" setting, on by default, puts it there.
@@ -82,6 +95,7 @@ That check used a stand-in for Talon's API, not Talon itself.
 
 ## Not tested
 
+- the Rango files, beyond a syntax check
 - the current build in desktop VS Code, where it should use files like the original
 - Talon on Windows or Linux
 - Safari, Firefox and other browsers, including whether Talon detects the
@@ -100,7 +114,9 @@ That check used a stand-in for Talon's API, not Talon itself.
 ## Layout
 
 - `command-server-clipboard.vsix`: the built extension
-- `talon/`: the Talon script
+- `talon/`: the Talon script, and Rango commands adapted from
+  [rango-talon](https://github.com/david-tejada/rango-talon) (MIT, see
+  `LICENSE-rango-talon`)
 
 The extension's source is on the `clipboard` branch of
 [EduardAnsaldo/command-server](https://github.com/EduardAnsaldo/command-server/tree/clipboard).
