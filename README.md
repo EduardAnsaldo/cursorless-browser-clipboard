@@ -36,7 +36,10 @@ Rango's "Include URL in title" setting, on by default, puts it there.
 
 ## Tested
 
-With code-server 4.151.0 (VS Code 1.151.0), Cursorless built from its main
+In real use, on 29 December 2026: Talon and Chrome on macOS, with VS Code in a
+Domino workspace.
+
+In an automated check, with code-server 4.151.0 (VS Code 1.151.0), Cursorless built from its main
 branch on 29 December 2026, and Chromium on Linux:
 
 - finding text by hat, then reading, bringing, deleting and copying it in an R
@@ -45,12 +48,13 @@ branch on 29 December 2026, and Chromium on Linux:
 - both shortcuts, Ctrl+Shift+F17 and Ctrl+Shift+Alt+P
 - VS Code inside another page's frame, when that page allows clipboard access
 
-The Talon script ran against a stand-in for Talon's API, not Talon itself.
+That check used a stand-in for Talon's API, not Talon itself.
 
 ## Not tested
 
-- real Talon, macOS, Windows, Safari, Firefox, or Domino
-- whether Talon detects the Domino host name in your browser
+- Talon on Windows or Linux
+- Safari, Firefox and other browsers, including whether Talon detects the
+  Domino host name in them
 
 ## Limits
 
