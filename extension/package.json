@@ -1,0 +1,147 @@
+{
+  "name": "command-server",
+  "displayName": "Command server (clipboard fork)",
+  "description": "Fork of pokey.command-server that exchanges requests through the clipboard, for browser-based VS Code",
+  "version": "99.0.0",
+  "publisher": "pokey",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cursorless-dev/command-server.git"
+  },
+  "engines": {
+    "vscode": "^1.98.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "icon": "images/icon.png",
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Untrusted workspaces can't override allowList / denyList",
+      "restrictedConfigurations": [
+        "allowList",
+        "denyList"
+      ]
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "command-server.runCommand",
+        "title": "Read command description from a file and execute the command"
+      },
+      {
+        "command": "command-server.getFocusedElementType",
+        "title": "Returns the type of the currently focused element in vscode"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "command-server.runCommand",
+        "key": "ctrl+shift+f17",
+        "mac": "cmd+shift+f17",
+        "args": "other"
+      },
+      {
+        "command": "command-server.runCommand",
+        "key": "ctrl+shift+alt+p",
+        "mac": "cmd+shift+alt+p",
+        "args": "other"
+      },
+      {
+        "command": "command-server.runCommand",
+        "key": "ctrl+shift+f17",
+        "mac": "cmd+shift+f17",
+        "when": "editorTextFocus",
+        "args": "textEditor"
+      },
+      {
+        "command": "command-server.runCommand",
+        "key": "ctrl+shift+alt+p",
+        "mac": "cmd+shift+alt+p",
+        "when": "editorTextFocus",
+        "args": "textEditor"
+      },
+      {
+        "command": "command-server.runCommand",
+        "key": "ctrl+shift+f17",
+        "mac": "cmd+shift+f17",
+        "when": "terminalFocus",
+        "args": "terminal"
+      },
+      {
+        "command": "command-server.runCommand",
+        "key": "ctrl+shift+alt+p",
+        "mac": "cmd+shift+alt+p",
+        "when": "terminalFocus",
+        "args": "terminal"
+      }
+    ],
+    "configurationDefaults": {
+      "terminal.integrated.commandsToSkipShell": [
+        "command-server.runCommand"
+      ]
+    },
+    "configuration": {
+      "title": "Command server",
+      "properties": {
+        "command-server.allowList": {
+          "type": "array",
+          "default": [
+            "*"
+          ],
+          "description": "Commands to allow.  Supports simple glob syntax"
+        },
+        "command-server.denyList": {
+          "type": "array",
+          "default": [],
+          "description": "Commands to deny.  Supports simple glob syntax"
+        },
+        "command-server.backgroundWindowProtection": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether to enable protection against background windows executing a command"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "clean": "rm -rf ./out",
+    "vscode:prepublish": "npm run build",
+    "build": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "lint": "npm run typecheck && npm run lint:ts && npm run lint:fmt",
+    "typecheck": "tsc -p . --noEmit",
+    "lint:ts": "oxlint -c oxlint.config.mts --deny-warnings .",
+    "lint:fmt": "oxfmt --check .",
+    "fix": "npm run fix:ts && npm run fix:fmt",
+    "fix:ts": "oxlint -c oxlint.config.mts --fix .",
+    "fix:fmt": "oxfmt .",
+    "test:ci": "node ./out/test/runTestsCI.js"
+  },
+  "dependencies": {
+    "minimatch": "^10.2.5",
+    "talon-rpc": "2.2.0"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^24.12.2",
+    "@types/vscode": "1.98.0",
+    "fast-glob": "^3.3.3",
+    "mocha": "^11.7.5",
+    "oxfmt": "^0.47.0",
+    "oxlint-tsgolint": "^0.22.1",
+    "oxlint": "^1.62.0",
+    "typescript": "^6.0.3",
+    "vscode-test": "^1.4.1"
+  }
+}
