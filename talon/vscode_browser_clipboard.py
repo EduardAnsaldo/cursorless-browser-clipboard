@@ -2,7 +2,7 @@
 
 Needs the clipboard fork of the command server installed in the browser VS Code.
 Put this file anywhere in your Talon user folder (`~/.talon/user` on macOS) and
-set DOMINO_HOST below.
+set VSCODE_WEB_HOST below.
 """
 
 import json
@@ -11,8 +11,9 @@ from uuid import uuid4
 
 from talon import Context, Module, actions, clip
 
-# EDIT: the host name of your Domino site, without https:// or a path.
-DOMINO_HOST = "domino.example.com"
+# EDIT: the host name of your browser VS Code, without https:// or a path.
+# For several sites, use a pattern: r"/^(vscode\.example\.com|code\.example\.org)$/"
+VSCODE_WEB_HOST = "vscode.example.com"
 
 TIMEOUT_SECONDS = 3.0
 
@@ -22,17 +23,17 @@ RESPONSE_PREFIX = "talon-command-server-response:"
 mod = Module()
 ctx = Context()
 
-# Treat the Domino tab as VS Code, which also turns on Cursorless.
+# Treat that tab as VS Code, which also turns on Cursorless.
 mod.apps.vscode = f"""
 tag: browser
-browser.host: {DOMINO_HOST}
+browser.host: {VSCODE_WEB_HOST}
 """
 
 # Same match again, so the clipboard is used only there and never in desktop VS Code.
 ctx.matches = f"""
 app: vscode
 tag: browser
-browser.host: {DOMINO_HOST}
+browser.host: {VSCODE_WEB_HOST}
 """
 
 # Rango shares spoken commands with Cursorless, such as "post" and "pre".

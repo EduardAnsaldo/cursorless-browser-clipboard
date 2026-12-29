@@ -1,53 +1,8 @@
-# Cursorless in browser VS Code, over the clipboard
+# Command server (clipboard fork)
 
-A fork of `pokey.command-server` (MIT) plus a Talon script. Talon puts each
-request on the clipboard and presses the usual command server shortcut. The
-extension reads it, runs it, and puts the reply on the clipboard. Your own
-clipboard is restored afterwards. It opens no network connection of its own.
+A fork of [command-server](https://github.com/cursorless-dev/command-server) that
+exchanges requests with Talon through the clipboard instead of files, for VS Code
+running in a browser.
 
-## Install
-
-**In the browser VS Code**
-
-1. Install Cursorless from the Extensions view.
-2. Upload `command-server-clipboard.vsix`, then run
-   **Extensions: Install from VSIX...** and reload the tab. It uses the same
-   extension ID as the original, so don't install both there.
-3. Allow clipboard access when the browser asks.
-
-If extensions disappear when the workspace restarts, install them in the
-environment's Dockerfile instead.
-
-**On your laptop**
-
-1. Copy `vscode_browser_clipboard.py` into your Talon user folder, next to
-   `community` and `cursorless-talon`.
-2. Replace `domino.example.com` with your Domino host name in both places.
-3. Leave desktop VS Code as it is. The script applies only to that host.
-
-## Tested
-
-With code-server 4.151.0 (VS Code 1.151.0), Cursorless built from its main
-branch on 29 December 2026, and Chromium on Linux:
-
-- finding lines by hat, then reading, deleting and copying them in an R file
-- your own clipboard text restored after each command
-- both shortcuts, Ctrl+Shift+F17 and Ctrl+Shift+Alt+P
-- VS Code inside another page's frame, when that page allows clipboard access
-
-The Talon script ran against a stand-in for Talon's API, not Talon itself.
-
-## Not tested
-
-- real Talon, macOS, Windows, Safari, Firefox, or Domino
-- whether Talon detects the Domino host name in your browser
-
-## Limits
-
-- Current Cursorless needs VS Code 1.107 or later (check Help > About).
-- Only text on the clipboard is restored. A copied image is lost.
-- Clipboard history tools will record the requests.
-- There is no pre-phrase signal, so in a chain of commands said in one breath,
-  later ones use the hats as they are after the earlier edits.
-- With the Domino host matched, every Domino page counts as VS Code for Talon.
-  Add a `title:` line to both matches if that gets in the way.
+Setup and limits are in the
+[main README](https://github.com/EduardAnsaldo/cursorless-browser-clipboard#readme).

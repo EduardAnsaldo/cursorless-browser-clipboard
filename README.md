@@ -5,6 +5,24 @@ request on the clipboard and presses the usual command server shortcut. The
 extension reads it, runs it, and puts the reply on the clipboard. Your own
 clipboard is restored afterwards. It opens no network connection of its own.
 
+## Where it works
+
+It needs a browser VS Code with a server behind it, because that server runs the
+extensions.
+
+| Where | Status |
+| --- | --- |
+| Domino workspaces | Works |
+| code-server | Works |
+| GitHub Codespaces, Coder, Posit Workbench and similar | Should work, not tested |
+| vscode.dev and github.dev with no remote machine attached | Doesn't work |
+
+The last row needs web builds of the extensions, and
+[Cursorless doesn't have one yet](https://github.com/cursorless-dev/cursorless/issues/1023).
+
+The page must be served over `https://` or from `localhost`. Browsers block
+clipboard reading on other `http://` pages.
+
 ## Install
 
 **In the browser VS Code**
@@ -15,19 +33,28 @@ clipboard is restored afterwards. It opens no network connection of its own.
    extension ID as the original, so don't install both there.
 3. Allow clipboard access when the browser asks.
 
-If extensions disappear when the workspace restarts, install them in the
-environment's Dockerfile instead.
+If extensions disappear when the server or workspace restarts, install them in
+its image instead. In Domino, that's the environment's Dockerfile.
 
 **On your laptop**
 
 1. Copy `talon/vscode_browser_clipboard.py` into your Talon user folder:
    `~/.talon/user` on macOS and Linux, `%AppData%\Talon\user` on Windows. Keep
    only one copy there.
-2. In that copy, set `DOMINO_HOST` to your Domino host name, without `https://`
-   or a path.
+2. In that copy, set `VSCODE_WEB_HOST` to the host name in your browser's address
+   bar, without `https://` or a path.
 3. Leave desktop VS Code as it is. The script applies only to that host.
 
-The script turns Rango off on the Domino host, because the two share spoken
+To cover several sites, use a pattern instead of a single name:
+
+```python
+VSCODE_WEB_HOST = r"/^(vscode\.example\.com|code\.example\.org)$/"
+```
+
+If you set `DOMINO_HOST` in an earlier version, it's the same setting under a new
+name.
+
+The script turns Rango off on that host, because the two share spoken
 commands such as "post" and "pre". If you don't use Rango, delete the
 `ctx.tags` line.
 
@@ -39,8 +66,8 @@ Rango's "Include URL in title" setting, on by default, puts it there.
 In real use, on 29 December 2026: Talon and Chrome on macOS, with VS Code in a
 Domino workspace.
 
-In an automated check, with code-server 4.151.0 (VS Code 1.151.0), Cursorless built from its main
-branch on 29 December 2026, and Chromium on Linux:
+In an automated check, with code-server 4.151.0 (VS Code 1.151.0), Cursorless
+built from its main branch on 29 December 2026, and Chromium on Linux:
 
 - finding text by hat, then reading, bringing, deleting and copying it in an R
   file
@@ -54,7 +81,7 @@ That check used a stand-in for Talon's API, not Talon itself.
 
 - Talon on Windows or Linux
 - Safari, Firefox and other browsers, including whether Talon detects the
-  Domino host name in them
+  host name in them
 
 ## Limits
 
@@ -63,8 +90,8 @@ That check used a stand-in for Talon's API, not Talon itself.
 - Clipboard history tools will record the requests.
 - There is no pre-phrase signal, so in a chain of commands said in one breath,
   later ones use the hats as they are after the earlier edits.
-- With the Domino host matched, every Domino page counts as VS Code for Talon.
-  Add a `title:` line to both matches if that gets in the way.
+- Every page on the matched host counts as VS Code for Talon, not only the
+  editor. Add a `title:` line to both matches if that gets in the way.
 
 ## Layout
 
