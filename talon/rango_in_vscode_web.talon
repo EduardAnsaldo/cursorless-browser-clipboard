@@ -2,10 +2,24 @@
 #
 # Copied from rango-talon (https://github.com/david-tejada/rango-talon, commit
 # 9c7b489), Copyright (c) 2023 David Martinez Tejada, MIT License (see
-# LICENSE-rango-talon). Commands that Cursorless also uses start with "rango"
-# here, such as "rango post" and "rango copy". Only needed if you use Rango.
+# LICENSE-rango-talon). Commands that Cursorless or VS Code also use start with
+# "rango" here, such as "rango post" and "rango tab close". Needs Rango.
 tag: user.vscode_web
 -
+
+# The browser's own tabs and windows. "tab new", "tab close" and so on, without
+# "rango", control the files open in VS Code.
+rango tab (open | new): user.vscode_web_browser("tab open")
+rango tab close: user.vscode_web_browser("tab close")
+rango tab next: user.vscode_web_browser("tab next")
+rango tab (last | previous): user.vscode_web_browser("tab previous")
+rango tab (reopen | restore): user.vscode_web_browser("tab reopen")
+rango tab duplicate: user.rango_clone_current_tab()
+rango go tab <number_small>: user.vscode_web_browser_tab_jump(number_small)
+rango go tab final: user.vscode_web_browser("tab final")
+rango window (open | new): user.vscode_web_browser("window open")
+rango window close: user.vscode_web_browser("window close")
+
 tag(): user.rango_direct_clicking
 
 # Click
@@ -25,7 +39,7 @@ flick <user.rango_target>: user.rango_focus_and_activate_element(rango_target)
 go input: user.rango_focus_first_input()
 
 # Focus tab
-(go tab | slot) <user.rango_tab_target>: user.rango_activate_tab(rango_tab_target)
+[rango] (go tab | slot) <user.rango_tab_target>: user.rango_activate_tab(rango_tab_target)
 [tab] marker refresh: user.rango_refresh_tab_markers()
 
 # Focus tab with audio
@@ -51,7 +65,7 @@ pin tab <user.rango_tab_target>: user.rango_pin_tab(rango_tab_target)
 unpin tab <user.rango_tab_target>: user.rango_unpin_tab(rango_tab_target)
 
 # Close tab
-tab close <user.rango_tab_target>: user.rango_close_tab(rango_tab_target)
+rango tab close <user.rango_tab_target>: user.rango_close_tab(rango_tab_target)
 
 # Open in a new tab
 blank <user.rango_target>: user.rango_open_in_new_tab(rango_target)
@@ -63,30 +77,30 @@ page next: user.rango_navigate_to_next_page()
 page last: user.rango_navigate_to_previous_page()
 
 # Move current tab to a new window
-tab split: user.rango_move_tab_to_new_window()
+[rango] tab split: user.rango_move_tab_to_new_window()
 
 # Focus previous tab
-tab back: user.rango_focus_previous_tab()
+[rango] tab back: user.rango_focus_previous_tab()
 
 # Focus or create tab from your `talonhub/community` websites.csv
 visit {user.website}: user.rango_focus_or_create_tab_by_url(website)
 
 # Focus tab by text
-tab hunt <user.text>: user.rango_focus_tab_by_text(text)
-tab ahead: user.rango_cycle_tabs_by_text(1)
-tab behind: user.rango_cycle_tabs_by_text(-1)
+[rango] tab hunt <user.text>: user.rango_focus_tab_by_text(text)
+[rango] tab ahead: user.rango_cycle_tabs_by_text(1)
+[rango] tab behind: user.rango_cycle_tabs_by_text(-1)
 
 # Close tabs
-tab close other: user.rango_close_other_tabs()
-tab close left: user.rango_close_tabs_to_left()
-tab close right: user.rango_close_tabs_to_right()
-tab close first [<number_small>]: user.rango_close_tabs_left_end(number_small or 1)
-tab close final [<number_small>]: user.rango_close_tabs_right_end(number_small or 1)
-tab close previous [<number_small>]: user.rango_close_previous_tabs(number_small or 1)
-tab close next [<number_small>]: user.rango_close_next_tabs(number_small or 1)
+rango tab close other: user.rango_close_other_tabs()
+rango tab close left: user.rango_close_tabs_to_left()
+rango tab close right: user.rango_close_tabs_to_right()
+rango tab close first [<number_small>]: user.rango_close_tabs_left_end(number_small or 1)
+rango tab close final [<number_small>]: user.rango_close_tabs_right_end(number_small or 1)
+rango tab close previous [<number_small>]: user.rango_close_previous_tabs(number_small or 1)
+rango tab close next [<number_small>]: user.rango_close_next_tabs(number_small or 1)
 
 # Clone tab
-tab clone: user.rango_clone_current_tab()
+[rango] tab clone: user.rango_clone_current_tab()
 
 # Hover
 rango hover <user.rango_target>: user.rango_hover_element(rango_target)

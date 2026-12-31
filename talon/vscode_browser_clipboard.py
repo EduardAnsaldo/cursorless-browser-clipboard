@@ -9,7 +9,7 @@ import json
 import time
 from uuid import uuid4
 
-from talon import Context, Module, actions, clip
+from talon import Context, Module, actions, app, clip
 
 # EDIT: the host name of your browser VS Code, without https:// or a path.
 # For several sites, use a pattern: r"/^(vscode\.example\.com|code\.example\.org)$/"
@@ -43,6 +43,34 @@ browser.host: {VSCODE_WEB_HOST}
 # bring them back with the shared ones renamed.
 # Delete "user.rango_disabled" if you don't have Rango installed.
 ctx.tags = ["user.vscode_web", "user.rango_disabled"]
+
+IS_MAC = app.platform == "mac"
+MOD_KEY = "cmd" if IS_MAC else "ctrl"
+# Chrome and Firefox on Linux pick a tab by number with alt.
+JUMP_KEY = "alt" if app.platform == "linux" else MOD_KEY
+
+BROWSER_KEYS = {
+    "tab open": f"{MOD_KEY}-t",
+    "tab close": f"{MOD_KEY}-w",
+    "tab next": "ctrl-tab",
+    "tab previous": "ctrl-shift-tab",
+    "tab reopen": f"{MOD_KEY}-shift-t",
+    "tab final": f"{JUMP_KEY}-9",
+    "window open": f"{MOD_KEY}-n",
+    "window close": f"{MOD_KEY}-shift-w",
+}
+
+
+@mod.action_class
+class Actions:
+    def vscode_web_browser(command: str):
+        """Controls the browser's own tabs and windows, not VS Code's"""
+        actions.key(BROWSER_KEYS[command])
+
+    def vscode_web_browser_tab_jump(number: int):
+        """Switches to one of the browser's first eight tabs"""
+        if 1 <= number <= 8:
+            actions.key(f"{JUMP_KEY}-{number}")
 
 
 @ctx.action_class("user")

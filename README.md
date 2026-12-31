@@ -67,8 +67,19 @@ these two files into your Talon user folder:
 
 The shared commands then start with "rango" on that host: "rango copy", "rango
 post", "rango pre", "rango change", "rango hover", "rango paste to", "rango
-follow", "rango crown", "rango center" and "rango bottom". Everything else is
-said as usual, and other sites are unaffected. These are copies, so later changes
+follow", "rango crown", "rango center" and "rango bottom".
+
+Tab commands follow the same rule on that host:
+
+- "tab new", "tab close", "tab next" and so on control the files open in VS Code.
+  They fail on pages without an editor.
+- "rango tab new", "rango tab close", "rango tab next", "rango tab last", "rango
+  tab reopen", "rango go tab two" and "rango window new" control the browser, on
+  every page of the host.
+- Rango's own "tab close" commands, such as "tab close other", also need "rango"
+  first.
+
+Everything else is said as usual, and other sites are unaffected. These are copies, so later changes
 to Rango's commands won't show up in them.
 
 If you don't use Rango, delete `"user.rango_disabled"` from the `ctx.tags` line.
@@ -109,7 +120,9 @@ That check used a stand-in for Talon's API, not Talon itself.
 - There is no pre-phrase signal, so in a chain of commands said in one breath,
   later ones use the hats as they are after the earlier edits.
 - Every page on the matched host counts as VS Code for Talon, not only the
-  editor. Add a `title:` line to both matches if that gets in the way.
+  editor. Commands such as "find next" and saving go to VS Code there, so they
+  fail on pages without an editor. Add a `title:` line to both matches if that
+  gets in the way.
 
 ## Layout
 
